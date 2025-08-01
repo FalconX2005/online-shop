@@ -1,10 +1,8 @@
 package uz.pdp.onlineshop.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.SQLDelete;
 import uz.pdp.onlineshop.entity.tempAbs.AbsLongEntity;
 
 import java.math.BigDecimal;
@@ -16,19 +14,20 @@ import java.math.BigDecimal;
 @Setter
 @ToString
 @Builder
+@SQLDelete(sql = "UPDATE order_item SET deleted = true WHERE id = ?")
 public class OrderItem extends AbsLongEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
-//    @JoinColumn(name = "id")
     private Order order;
 
     @ManyToOne(fetch = FetchType.LAZY)
-//    @JoinColumn(name = "id")
     private Product product;
 
+    @Column(nullable = false)
     private Integer quantity;
 
+    @Column(nullable = false)
     private BigDecimal unitPrice;
-
+    @Column(nullable = false)
     private BigDecimal totalPrice;
 }

@@ -1,8 +1,19 @@
 package uz.pdp.onlineshop.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.*;
+import org.hibernate.annotations.SQLDelete;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import uz.pdp.onlineshop.entity.tempAbs.AbsLongEntity;
+import uz.pdp.onlineshop.enums.RoleEnum;
+
+import java.util.Collection;
+import java.util.List;
 
 @Entity(name = "users")
 @AllArgsConstructor
@@ -11,10 +22,22 @@ import uz.pdp.onlineshop.entity.tempAbs.AbsLongEntity;
 @Setter
 @ToString
 @Builder
-public class User extends AbsLongEntity {
+@SQLDelete(sql = "UPDATE users SET deleted = true WHERE id = ?")
+public class User extends AbsLongEntity implements UserDetails {
+    @Column(unique = true, nullable = false)
     private String username;
 
     private String password;
+
+    private String email;
+
+    @Enumerated(EnumType.STRING)
+    private RoleEnum roleEnum;
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        GrantedAuthority grantedAuthority = new SimpleGrantedAuthority(roleEnum.name());
+        return List.of();
+    }
 
 
 }

@@ -1,5 +1,6 @@
 package uz.pdp.onlineshop.payload.response;
 
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,15 +14,18 @@ import java.math.BigDecimal;
 @Builder
 public class OrderItemResponse {
 
-    private Long id ;
+    @NotNull
+    private Long id;
 
+    @NotNull
     private Long orderId;
 
+    @NotNull
     private Long productId;
-
+    @NotNull
     private Integer quantity;
-
+    @NotNull
     private BigDecimal unitPrice;
-
+    @NotNull
     private BigDecimal totalPrice;
 }
