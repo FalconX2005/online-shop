@@ -1,12 +1,15 @@
 package uz.pdp.onlineshop.payload.response;
 
-import lombok.*;
-import uz.pdp.onlineshop.entity.OrderItem;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import uz.pdp.onlineshop.enums.OrderStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -14,16 +17,21 @@ import java.util.List;
 @Builder
 public class OrderResponse {
 
-    private Long id ;
+    @NotNull
+    private Long id;
 
-    private String customerName ;
+    @NotBlank
+    private String customerName;
 
+    @NotBlank
     private String customerEmail;
 
-    private OrderStatus status ;
+    @NotNull
+    private OrderStatus status;
 
+    @NotNull
     private BigDecimal totalAmount;
-
+    @NotNull
     private LocalDateTime orderDate;
 
 

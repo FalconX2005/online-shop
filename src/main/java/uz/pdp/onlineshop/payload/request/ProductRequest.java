@@ -1,12 +1,13 @@
 package uz.pdp.onlineshop.payload.request;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -14,14 +15,18 @@ import java.time.LocalDateTime;
 @Builder
 public class ProductRequest {
 
-    private String name ;
+    @NotBlank
+    private String name;
 
-    private BigDecimal price ;
+    @NotNull
+    private BigDecimal price;
 
-    private Integer stock ;
+    @NotNull
+    private Integer stock;
 
-    private String category ;
-
+    @NotBlank
+    private String category;
+    @NotNull
     private Boolean isActive;
 
 //    private LocalDateTime createdAt ;
